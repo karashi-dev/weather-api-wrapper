@@ -7,9 +7,8 @@ const rateLimiter = require("./middleware/rateLimiter");
 
 const app = express();
 
+app.set("trust proxy", 1);
 app.use(express.json());
-
-// Pasang Rate Limiter secara global
 app.use(rateLimiter);
 
 app.get("/", (req, res) => {
